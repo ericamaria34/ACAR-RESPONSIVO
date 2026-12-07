@@ -1,0 +1,10 @@
+/* Estilos específicos desta página.
+   Variáveis (:root) e estilos comuns ficam no style.css. */
+
+/* Header: palestra sobre gestão de resíduos no auditório */
+header{
+    --hdr-prop: 0.204;
+    --hdr-img: url(./img/header-informacoes.webp);
+    --hdr-img-mobile: url(./img/header-informacoes-mobile.webp);
+    --hdr-pos: center 45%;
+}

@@ -1,0 +1,30 @@
+/* Estilos específicos desta página.
+   Variáveis (:root) e estilos comuns ficam no style.css. */
+
+/* Header: equipe diante do monumento geométrico.
+   A foto tem o topo estendido (cenário desfocado): as pessoas começam logo
+   abaixo do título e nunca ficam cobertas por ele.
+   Ajuste fino: --hdr-v = quanto da foto aparece abaixo do título;
+   --hdr-k = posição das cabeças na foto (muda só se trocar a imagem). */
+header{
+    --hdr-prop: 0.1903;
+    --hdr-img: url(./img/header-organizacao.webp);
+    --hdr-img-mobile: url(./img/header-organizacao-mobile.webp);
+    --hdr-v: 26vw;
+    --hdr-k: 0.305;
+    --hdr-pos: center calc(100% + (var(--hdr-k) * 100vw - var(--hdr-v)));
+    --hdr-pos-mobile: var(--hdr-pos);
+}
+
+@media (max-width: 64rem){
+    header{
+        --hdr-v: 32vw;
+    }
+}
+
+@media (max-width: 48rem){
+    header{
+        --hdr-v: 44vw;
+        --hdr-k: 0.542;
+    }
+}

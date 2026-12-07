@@ -1,0 +1,19 @@
+/*Header com SVG*/
+header{
+    justify-items: center;
+    margin-bottom: clamp(1.5rem, 6vw, 4rem);
+    /* camada escura para dar contraste ao título claro em SVG */
+    background-image: linear-gradient(rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.55)), url(./img/Palestra\ sobre\ gestão\ de\ resíduos\ no\ auditório.png);
+    background-color: #1b3a2a;
+    background-repeat: no-repeat;
+    background-size: cover; /* Ajusta o tamanho para cobrir o elemento, se necessário */
+    /*background-position: center; /* Centraliza a imagem */
+}
+
+/* Na página inicial o título é verde escuro: sem a camada escura */
+.pagina-inicio header{
+    background-image: url(./img/Palestra\ sobre\ gestão\ de\ resíduos\ no\ auditório.png);
+        background-image: linear-gradient(rgba(3, 33, 12, 0.55), rgb(0 0 0 / 0.55)), url(./img/Palestra\ sobre\ gestão\ de\ resíduos\ no\ auditório.png);
+    background-color: transparent;
+}/* Estilos específicos desta página.
+   Variáveis (:root), fundo do header e demais estilos comuns ficam no style.css. */

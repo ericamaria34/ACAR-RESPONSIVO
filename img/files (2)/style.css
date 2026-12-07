@@ -1,0 +1,744 @@
+/*Padrão CSS*/
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+    scroll-padding-top: 1rem;
+}
+
+/* Rolagem suave só para quem não pediu menos movimento */
+@media (prefers-reduced-motion: no-preference){
+    html{
+        scroll-behavior: smooth;
+    }
+}
+
+
+/*Raiz de elementos -> Editar*/
+:root {
+    --bg: #ffffff;
+    --fill-time: 2s;/* duração da transição do preenchimento */
+    --color-green-marinho:#1a7a6d;/* escurecido: texto branco sobre ele passa de 4,5:1 */
+    --color-green-esmeralda:#246a44;
+    --color-black:#000000;
+    --color-foco:#0b57d0;
+}
+
+body{
+    font-family: 'Rubik', system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-black);
+    background-color: var(--bg);
+}
+
+img{
+    max-width: 100%;
+    height: auto;
+}
+
+svg{
+    max-width: 100%;
+}
+
+/*Foco visível para quem navega pelo teclado*/
+:focus-visible{
+    outline: 3px solid var(--color-foco);
+    outline-offset: 3px;
+}
+
+footer :focus-visible{
+    outline-color: #ffffff;
+}
+
+main:focus{
+    outline: none;
+}
+
+/*Texto só para leitores de tela*/
+.visually-hidden{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/*Link "Pular para o conteúdo"*/
+.skip-link{
+    position: absolute;
+    left: -999px;
+    top: 0;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: #ffe600;
+    color: #000000;
+    font-weight: 700;
+}
+
+.skip-link:focus{
+    left: 1rem;
+    top: 1rem;
+}
+
+
+/* ==========================================================
+   Menu de Navegação
+   - Telas largas: todos os links na mesma linha.
+   - Quando não cabem (tela estreita, zoom, fonte maior): o JS
+     (menu-nav.js) adiciona .nav--compacta e os links vão para
+     o menu hambúrguer.
+   - Sem JS: os links continuam visíveis e quebram de linha.
+   ========================================================== */
+.nav-principal{
+    position: relative;               /* ancora o painel do menu compacto */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    width: 100%;
+    padding: 0.5rem clamp(1rem, 4vw, 3rem);
+    background-color: var(--bg);
+}
+
+.nav-principal:not(.nav--js){
+    flex-wrap: wrap;
+}
+
+.nav-principal:not(.nav--js) .menu{
+    flex-wrap: wrap;
+    flex-shrink: 1;
+}
+
+.logo{
+    width: 45px;
+    height: 45px;
+    margin: 0;
+}
+
+.nav-link{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;                 /* área de toque */
+    padding: 0.5rem 1rem;
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--color-black);
+    border-radius: 0.5rem;
+}
+
+.nav-marca{
+    flex-shrink: 0;
+    padding-left: 0;
+    font-weight: 700;
+}
+
+.nav-link:hover{
+    background-color: var(--color-green-esmeralda);
+    color: var(--bg);
+}
+
+/* Página atual (aria-current="page" no HTML) */
+.nav-link[aria-current="page"]{
+    font-weight: 600;
+    box-shadow: inset 0 -3px 0 var(--color-green-esmeralda);
+}
+
+.menu{
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-shrink: 0;                   /* se não couber, o JS compacta */
+    list-style: none;
+}
+
+/* Botão hambúrguer (escondido por padrão) */
+.nav-toggle{
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    cursor: pointer;
+    color: var(--color-green-esmeralda);
+    background: transparent;
+    border: 2px solid currentColor;
+    border-radius: 0.75rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-toggle:hover,
+.nav--aberto .nav-toggle{
+    background-color: var(--color-green-esmeralda);
+    color: var(--bg);
+}
+
+/* Ícone: 3 barras (a de baixo é mais curta) que viram um X */
+.nav-barras,
+.nav-barras::before,
+.nav-barras::after{
+    display: block;
+    height: 3px;
+    border-radius: 99px;
+    background-color: currentColor;
+    transition: transform 0.25s ease, top 0.25s ease, width 0.25s ease, background-color 0.2s ease;
+}
+
+.nav-barras{
+    position: relative;
+    width: 1.5rem;
+}
+
+.nav-barras::before,
+.nav-barras::after{
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.nav-barras::before{ top: -0.45rem; width: 100%; }
+.nav-barras::after{ top: 0.45rem; width: 60%; }
+
+.nav--aberto .nav-barras{ background-color: transparent; }
+.nav--aberto .nav-barras::before{ top: 0; transform: rotate(45deg); }
+.nav--aberto .nav-barras::after{ top: 0; width: 100%; transform: rotate(-45deg); }
+
+/* Modo compacto (ativado pelo JS) */
+.nav--compacta .nav-toggle{
+    display: inline-flex;
+}
+
+.nav--compacta .menu{
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0 clamp(1rem, 4vw, 3rem);
+    background-color: var(--bg);
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;               /* tira os links da ordem do Tab quando fechado */
+    transition: max-height 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.nav--compacta.nav--aberto .menu{
+    max-height: min(80vh, 40rem);
+    overflow-y: auto;
+    visibility: visible;
+    border-bottom: 3px solid var(--color-green-esmeralda);
+    box-shadow: 0 12px 24px rgb(0 0 0 / 0.12);
+    transition: max-height 0.3s ease, visibility 0s;
+}
+
+.nav--compacta .menu .nav-link{
+    width: 100%;
+    min-height: 48px;
+    border-radius: 0;
+    border-bottom: 1px solid rgb(0 0 0 / 0.12);
+}
+
+.nav--compacta .menu li:last-child .nav-link{
+    border-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .nav-principal *,
+    .nav-principal *::before,
+    .nav-principal *::after{
+        transition: none !important;
+    }
+}
+
+
+/*Header com SVG e foto de fundo
+  Cada página define a foto e o enquadramento no próprio CSS (variáveis --hdr-*).
+  Sem foto definida, o header usa um degradê verde da marca.
+  A altura do header é calculada: barra de menu + título + parte visível da foto.*/
+header{
+    --hdr-img: linear-gradient(135deg, #0f3a22 0%, #1a7a6d 100%);
+    --hdr-img-mobile: var(--hdr-img);
+    --hdr-pos: center;                 /* ponto focal da foto no desktop */
+    --hdr-pos-mobile: center;          /* ponto focal da foto no celular */
+    --hdr-titulo: min(52vw, 760px);    /* largura máxima do título SVG */
+    --hdr-prop: 0.2257;                /* altura/largura do SVG da página */
+    --hdr-v: 18vw;                     /* quanto da foto aparece abaixo do título */
+    --hdr-base: calc(70px + var(--hdr-prop) * (min(var(--hdr-titulo), 100vw) - 32px) + 2 * clamp(1rem, 3vw, 2rem));
+    --hdr-altura: calc(var(--hdr-base) + var(--hdr-v));
+    /* camada que escurece o topo (acompanha o bloco do título): contraste para o título claro */
+    --hdr-scrim: linear-gradient(to bottom,
+                    rgb(5 36 20 / 0.88) 0,
+                    rgb(5 36 20 / 0.80) calc(var(--hdr-base) - 30px),
+                    rgb(5 36 20 / 0.30) calc(var(--hdr-base) + var(--hdr-v) * 0.35),
+                    rgb(5 36 20 / 0) 100%);
+    /* sombra suave atrás do título */
+    --hdr-sombra: drop-shadow(0 2px 5px rgb(0 0 0 / 0.6));
+
+    display: flex;
+    flex-direction: column;
+    min-height: var(--hdr-altura);
+    margin-bottom: clamp(1.5rem, 6vw, 4rem);
+    border-bottom: 4px solid var(--color-green-esmeralda);
+    background-color: #0f3a22;
+    background-image: var(--hdr-scrim), var(--hdr-img);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center, var(--hdr-pos);
+}
+
+/* Tablet */
+@media (max-width: 64rem){
+    header{
+        --hdr-titulo: min(60vw, 560px);
+        --hdr-v: 24vw;
+    }
+}
+
+/* Celular: usa o recorte da foto feito para telas estreitas */
+@media (max-width: 48rem){
+    header{
+        --hdr-titulo: min(100vw, 520px);
+        --hdr-v: 40vw;
+        background-image: var(--hdr-scrim), var(--hdr-img-mobile);
+        background-position: center, var(--hdr-pos-mobile);
+    }
+}
+
+#bay {
+    width: 100%;
+    max-width: var(--hdr-titulo);
+    margin-inline: auto;
+    padding: clamp(1rem, 3vw, 2rem) 1rem;
+}
+
+#bay h1 {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: 0;
+}
+
+#acar {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: var(--hdr-sombra);
+}
+
+#acar_path {
+    stroke-width: 5;/* espessura do contorno */
+    stroke-miterlimit: 10;
+    transition: fill-opacity var(--fill-time) ease-in-out;
+}
+
+/* O título só fica escondido (para animar) quando o JavaScript está ativo */
+.js #acar_path {
+    fill-opacity: 0;
+    stroke-opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce){
+    #acar_path{
+        transition: none;
+    }
+}
+
+/*Rodapé -> revisar*/
+footer{
+    background-color: var(--color-green-marinho);
+    color: #ffffff;
+    font-family: 'Rubik', system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    display: grid;
+    gap: clamp(4rem, 8vw, 6rem);
+    text-align: left;
+    margin-top: clamp(2rem, 6vw, 4rem);
+    padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 5vw, 3rem);
+    width: 100%;
+}
+
+
+/*Primeira seção de Rodapé*/
+.primeira-secao-footer{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem 4rem;
+  align-items: start;
+}
+
+@media (min-width: 64rem){
+    .primeira-secao-footer{
+        grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+    }
+}
+
+.endereco-footer, .endereco-footer ul{
+    display: grid;
+    gap: 1rem;
+    align-items: flex-start;
+    list-style-type: none;
+    text-decoration: none;
+}
+
+.endereco-footer h3{
+    margin-top: 0.5rem;
+}
+
+.endereco-footer a{
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.endereco-footer a:hover{
+    text-decoration-thickness: 3px;
+    transition: 0.3s;
+}
+
+/*Icones das redes sociais ->revisar*/
+.redes-acar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.rede-icone {
+  --rd-cor: currentColor;
+  --rd-cor-hover: #1f7a3d;
+  --rd-faisca: #f2b705;
+  --rd-tamanho: clamp(44px, 3vw, 56px);
+  --rd-traco: 6;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--rd-tamanho);
+  height: var(--rd-tamanho);
+  border-radius: 50%;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rede-icone:focus-visible {
+  outline: 3px solid var(--rd-cor-hover);
+  outline-offset: 4px;
+}
+
+.rede-icone svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.rede-icone .rd-tr {
+  fill: none;
+  stroke: var(--rd-cor);
+  stroke-width: var(--rd-traco);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s ease;
+}
+
+.rede-icone .rd-ponto {
+  fill: var(--rd-cor);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill 0.3s ease;
+}
+
+.rede-icone .rd-lente,
+.rede-icone .rd-fone {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.rede-icone .rd-curtir {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.rede-icone .rd-faisca {
+  fill: none;
+  stroke: var(--rd-faisca);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  opacity: 0;
+}
+
+.rede-icone .rd-onda {
+  fill: none;
+  stroke: var(--rd-faisca);
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0;
+  transform-origin: 100px 100px;
+}
+
+/* Repouso: anel quase contínuo, com pequenas pausas */
+.rede-icone .rd-orbita {
+  stroke-dasharray: 97 3;
+  transform-origin: 100px 100px;
+  animation: rd-orbita 2.4s linear infinite;
+  animation-play-state: paused;
+  transition: stroke 0.3s ease, stroke-dasharray 0.4s ease;
+}
+
+/* Hover e foco: muda de tonalidade e inicia a órbita */
+.rede-icone:hover .rd-tr,
+.rede-icone:focus-visible .rd-tr,
+.rede-icone.is-flash .rd-tr {
+  stroke: var(--rd-cor-hover);
+}
+
+.rede-icone:hover .rd-ponto,
+.rede-icone:focus-visible .rd-ponto,
+.rede-icone.is-flash .rd-ponto {
+  fill: var(--rd-cor-hover);
+}
+
+.rede-icone:hover .rd-orbita,
+.rede-icone:focus-visible .rd-orbita {
+  stroke-dasharray: 22 3;
+  animation-play-state: running;
+}
+
+/* Clique, Instagram: flash */
+.rede-icone.is-flash .rd-lente {
+  animation: rd-obturador 0.55s ease-in-out;
+}
+
+.rede-icone.is-flash .rd-ponto {
+  animation: rd-ponto 0.45s ease-out 0.25s both;
+}
+
+.rede-icone.is-flash .rd-faisca {
+  animation: rd-faisca 0.6s ease-out 0.3s both;
+}
+
+
+/* Clique, WhatsApp: o telefone vibra e emite ondas */
+.rede-icone.is-flash .rd-fone {
+  animation: rd-vibrar 0.65s ease-in-out;
+}
+
+.rede-icone.is-flash .rd-onda {
+  animation: rd-onda 0.6s ease-out both;
+}
+
+.rede-icone.is-flash .rd-onda.o2 { animation-delay: 0.15s; }
+
+@keyframes rd-orbita {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rd-obturador {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(0.45); }
+  70%  { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+@keyframes rd-ponto {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(2.4); }
+  100% { transform: scale(1); }
+}
+
+@keyframes rd-faisca {
+  0%   { opacity: 0; stroke-dashoffset: 100; }
+  30%  { opacity: 1; }
+  100% { opacity: 0; stroke-dashoffset: 0; }
+}
+
+@keyframes rd-vibrar {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  10% { transform: translate(-3px, 1px) rotate(-12deg); }
+  20% { transform: translate(3px, -1px) rotate(12deg); }
+  30% { transform: translate(-3px, 1px) rotate(-10deg); }
+  40% { transform: translate(3px, -1px) rotate(10deg); }
+  50% { transform: translate(-2px, 1px) rotate(-8deg); }
+  60% { transform: translate(2px, -1px) rotate(8deg); }
+  75% { transform: translate(-1px, 0) rotate(-4deg); }
+  90% { transform: translate(1px, 0) rotate(3deg); }
+}
+
+@keyframes rd-onda {
+  0%   { opacity: 0; transform: scale(0.85); }
+  30%  { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+
+/* Respeita quem prefere menos movimento: mantém só a mudança de cor */
+@media (prefers-reduced-motion: reduce) {
+  .rede-icone .rd-orbita,
+  .rede-icone.is-flash .rd-lente,
+  .rede-icone.is-flash .rd-ponto,
+  .rede-icone.is-flash .rd-faisca,
+  .rede-icone.is-flash .rd-fone,
+  .rede-icone.is-flash .rd-onda {
+    animation: none !important;
+  }
+  .rede-icone .rd-orbita {
+    transition: stroke 0.3s ease;
+  }
+}
+
+
+/* No rodapé verde, o hover do ícone precisa de cor clara para manter o contraste */
+footer .rede-icone {
+  --rd-cor-hover: #f9cdad;
+}
+
+
+/*Navegação de Rodapé*/
+.navegacao-footer{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1.5rem 2.5rem;
+    align-items: start;
+}
+
+.footer-coluna-block ul, .footer-coluna-block a, .footer-coluna-block h3{
+    display: block;
+    margin-bottom: 0.75rem;
+    align-items: center;
+    list-style-type: none;
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.footer-coluna-block a{
+    padding: 0.25rem 0;
+}
+
+.footer-coluna-block a:hover{
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    transition: 0.3s;
+}
+
+
+
+/*Segunda seção de Rodapé*/
+.segunda-secao-footer{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 3rem 5rem;
+}
+
+.formulario-footer{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    width: min(100%, 28rem);
+}
+
+.formulario-footer input, .formulario-footer textarea{
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    min-height: 44px;
+    max-height: 20rem;
+    font: inherit;
+    color: #000000;
+    background-color: #ffffff;
+    field-sizing: content;
+    resize: vertical;
+}
+
+.formulario-footer button{
+    background-color: var(--color-green-esmeralda);
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    font: inherit;
+    width: 10em;
+    min-height: 44px;
+    padding: 0.75em 1em;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.formulario-footer button:hover{
+    background-color: #ffffff;
+    color: var(--color-green-esmeralda);
+}
+
+#fafa {
+    width: clamp(12rem, 12vw, 14rem);
+    align-self: end;
+}
+
+
+/*Terceira seção de Rodapé*/
+.terceira-secao-footer{
+    display: grid;
+    gap: clamp(2rem, 6vw, 4rem);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.parceiros-footer{
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.parceiros-footer h3{
+    margin-bottom: 1rem;
+}
+
+.parceiros-footer ul{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    justify-content: center;
+    align-items: center;
+    list-style-type: none;
+}
+
+.parceiros-footer a{
+    display: block;
+    border-radius: 10px;
+}
+
+.parceiros-footer img{
+    display: block;
+    width: clamp(4rem, 12vw, 7rem);
+    height: auto;
+    border-radius: 10px;
+}
+
+.parceiros-footer img:hover,
+.parceiros-footer a:focus-visible img{
+    box-shadow: 0 0 40px pink;
+}
+
+main{
+  display: grid;
+  width: min(100% - 2rem, 72rem);
+  margin: 3rem auto;
+  font-family: 'Rubik', system-ui, sans-serif;
+  gap: 1.5rem;
+}

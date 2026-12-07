@@ -1,0 +1,41 @@
+/* Estilos específicos desta página.
+   Variáveis (:root) e estilos comuns ficam no style.css. */
+
+/* ===== Header da página inicial: equipe em destaque =====
+   O título em SVG é verde escuro, então aqui a camada do topo é CLARA.
+   A foto tem o topo estendido (cenário desfocado), então a equipe começa
+   logo abaixo do título e nunca fica coberta por ele.
+   Ajuste fino:
+   --hdr-v     = quanto da foto da equipe aparece abaixo do título
+   (a altura do header é calculada no style.css a partir do título) */
+header{
+    --hdr-img: url(./img/header-inicio.webp);
+    --hdr-img-mobile: url(./img/header-inicio-mobile.webp);
+    --hdr-prop: 0.2643;               /* proporção do SVG (500/1892) */
+    --hdr-titulo: min(40vw, 560px);
+    --hdr-v: 30vw;
+    /* empurra a foto para baixo só o necessário (corta os pés, não as cabeças) */
+    --hdr-pos: center calc(100% + (0.4352 * 100vw - var(--hdr-v)));
+    --hdr-pos-mobile: var(--hdr-pos);
+    /* camada clara sobre o topo (acompanha o bloco do título) e brilho branco atrás dele */
+    --hdr-scrim: linear-gradient(to bottom,
+                    rgb(255 255 255 / 0.97) 0,
+                    rgb(255 255 255 / 0.93) calc(var(--hdr-base) - 36px),
+                    rgb(255 255 255 / 0.35) calc(var(--hdr-base) + 20px),
+                    rgb(255 255 255 / 0) calc(var(--hdr-base) + 90px));
+    --hdr-sombra: drop-shadow(0 0 7px rgb(255 255 255 / 0.9));
+}
+
+@media (max-width: 64rem){
+    header{
+        --hdr-v: 38vw;
+        --hdr-titulo: min(52vw, 440px);
+    }
+}
+
+@media (max-width: 48rem){
+    header{
+        --hdr-v: 43vw;
+        --hdr-titulo: min(100vw, 460px);
+    }
+}

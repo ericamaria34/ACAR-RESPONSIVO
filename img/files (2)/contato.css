@@ -1,0 +1,60 @@
+/* Estilos específicos desta página.
+   Variáveis (:root), fundo do header e demais estilos comuns ficam no style.css. */
+
+.formulario-contato{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    width: min(100%, 40rem);
+    margin-inline: auto;
+    padding: clamp(1rem, 4vw, 2.5rem);
+    background-color: var(--bg);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.formulario-contato label{
+    font-weight: 500;
+}
+
+.formulario-contato input,
+.formulario-contato select,
+.formulario-contato textarea{
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    color: var(--color-black);
+    background-color: #ffffff;
+    border: 1px solid #767676;/* contraste mínimo de 3:1 para campos */
+    border-radius: 4px;
+}
+
+.formulario-contato textarea{
+    resize: vertical;
+    min-height: 7rem;
+}
+
+.formulario-contato button{
+    justify-self: start;
+    min-height: 44px;
+    padding: 0.75rem 1.5rem;
+    font: inherit;
+    color: #ffffff;
+    background-color: var(--color-green-esmeralda);
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.formulario-contato button:hover{
+    background-color: var(--color-green-marinho);
+}
+
+/* Header: folhetos do programa em feira comunitária */
+header{
+    --hdr-prop: 0.2891;
+    --hdr-img: url(./img/header-contato.webp);
+    --hdr-img-mobile: url(./img/header-contato-mobile.webp);
+    --hdr-pos: center 55%;
+}

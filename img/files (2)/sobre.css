@@ -1,0 +1,30 @@
+/* Estilos específicos desta página.
+   Variáveis (:root) e estilos comuns ficam no style.css. */
+
+/* Header: aula com a professora e os alunos atentos.
+   A foto tem o topo estendido (cenário desfocado): as pessoas começam logo
+   abaixo do título e nunca ficam cobertas por ele.
+   Ajuste fino: --hdr-v = quanto da foto aparece abaixo do título;
+   --hdr-k = posição das cabeças na foto (muda só se trocar a imagem). */
+header{
+    --hdr-prop: 0.2257;
+    --hdr-img: url(./img/header-sobre.webp);
+    --hdr-img-mobile: url(./img/header-sobre-mobile.webp);
+    --hdr-v: 30vw;
+    --hdr-k: 0.4702;
+    --hdr-pos: center calc(100% + (var(--hdr-k) * 100vw - var(--hdr-v)));
+    --hdr-pos-mobile: var(--hdr-pos);
+}
+
+@media (max-width: 64rem){
+    header{
+        --hdr-v: 38vw;
+    }
+}
+
+@media (max-width: 48rem){
+    header{
+        --hdr-v: 43vw;
+        --hdr-k: 0.613;
+    }
+}
