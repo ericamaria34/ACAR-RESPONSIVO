@@ -1,7 +1,7 @@
 // ===== AJUSTES (edite aqui) =====
-const DRAW_TIME  = 3000;          // tempo do contorno (ms) = 3 s
+const DRAW_TIME = 3000;          // tempo do contorno (ms) = 3 s
 const FILL_DELAY = 100;           // espera após o contorno antes de preencher (ms)
-const EASING     = "ease-in-out"; // easing do contorno: linear, ease, ease-in, ease-out...
+const EASING = "ease-in-out"; // easing do contorno: linear, ease, ease-in, ease-out...
 const FILL_COLOR = "url(#acarGradient)";
 
 // ===== ELEMENTO =====
@@ -12,7 +12,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 // (quem volta à mesma página já vê o título pronto).
 const CHAVE = "acarAnim:" + location.pathname;
 let jaVista = false;
-try { jaVista = sessionStorage.getItem(CHAVE) === "1"; } catch (e) {}
+try { jaVista = sessionStorage.getItem(CHAVE) === "1"; } catch (e) { }
 
 // ===== ESTADO FINAL (sem animação) =====
 function mostrarFinal(len) {
@@ -36,7 +36,7 @@ function play() {
     return;
   }
 
-  try { sessionStorage.setItem(CHAVE, "1"); } catch (e) {}
+  try { sessionStorage.setItem(CHAVE, "1"); } catch (e) { }
 
   path.style.strokeDasharray = len + " " + len;
   path.style.fill = FILL_COLOR;

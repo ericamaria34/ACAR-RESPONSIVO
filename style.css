@@ -1,17 +1,17 @@
 /*Padrão CSS*/
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html{
+html {
     scroll-padding-top: 1rem;
 }
 
 /* Rolagem suave só para quem não pediu menos movimento */
-@media (prefers-reduced-motion: no-preference){
-    html{
+@media (prefers-reduced-motion: no-preference) {
+    html {
         scroll-behavior: smooth;
     }
 }
@@ -20,14 +20,16 @@ html{
 /*Raiz de elementos -> Editar*/
 :root {
     --bg: #ffffff;
-    --fill-time: 2s;/* duração da transição do preenchimento */
-    --color-green-marinho:#1a7a6d;/* escurecido: texto branco sobre ele passa de 4,5:1 */
-    --color-green-esmeralda:#246a44;
-    --color-black:#000000;
-    --color-foco:#0b57d0;
+    --fill-time: 2s;
+    /* duração da transição do preenchimento */
+    --color-green-marinho: #1a7a6d;
+    /* escurecido: texto branco sobre ele passa de 4,5:1 */
+    --color-green-esmeralda: #246a44;
+    --color-black: #000000;
+    --color-foco: #0b57d0;
 }
 
-body{
+body {
     font-family: 'Rubik', system-ui, sans-serif;
     font-size: 1rem;
     line-height: 1.6;
@@ -35,31 +37,31 @@ body{
     background-color: var(--bg);
 }
 
-img{
+img {
     max-width: 100%;
     height: auto;
 }
 
-svg{
+svg {
     max-width: 100%;
 }
 
 /*Foco visível para quem navega pelo teclado*/
-:focus-visible{
+:focus-visible {
     outline: 3px solid var(--color-foco);
     outline-offset: 3px;
 }
 
-footer :focus-visible{
+footer :focus-visible {
     outline-color: #ffffff;
 }
 
-main:focus{
+main:focus {
     outline: none;
 }
 
 /*Texto só para leitores de tela*/
-.visually-hidden{
+.visually-hidden {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -72,7 +74,7 @@ main:focus{
 }
 
 /*Link "Pular para o conteúdo"*/
-.skip-link{
+.skip-link {
     position: absolute;
     left: -999px;
     top: 0;
@@ -83,7 +85,7 @@ main:focus{
     font-weight: 700;
 }
 
-.skip-link:focus{
+.skip-link:focus {
     left: 1rem;
     top: 1rem;
 }
@@ -97,8 +99,9 @@ main:focus{
      o menu hambúrguer.
    - Sem JS: os links continuam visíveis e quebram de linha.
    ========================================================== */
-.nav-principal{
-    position: relative;               /* ancora o painel do menu compacto */
+.nav-principal {
+    position: relative;
+    /* ancora o painel do menu compacto */
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -108,26 +111,27 @@ main:focus{
     background-color: var(--bg);
 }
 
-.nav-principal:not(.nav--js){
+.nav-principal:not(.nav--js) {
     flex-wrap: wrap;
 }
 
-.nav-principal:not(.nav--js) .menu{
+.nav-principal:not(.nav--js) .menu {
     flex-wrap: wrap;
     flex-shrink: 1;
 }
 
-.logo{
+.logo {
     width: 45px;
     height: 45px;
     margin: 0;
 }
 
-.nav-link{
+.nav-link {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    min-height: 44px;                 /* área de toque */
+    min-height: 44px;
+    /* área de toque */
     padding: 0.5rem 1rem;
     white-space: nowrap;
     text-decoration: none;
@@ -135,33 +139,34 @@ main:focus{
     border-radius: 0.5rem;
 }
 
-.nav-marca{
+.nav-marca {
     flex-shrink: 0;
     padding-left: 0;
     font-weight: 700;
 }
 
-.nav-link:hover{
+.nav-link:hover {
     background-color: var(--color-green-esmeralda);
     color: var(--bg);
 }
 
 /* Página atual (aria-current="page" no HTML) */
-.nav-link[aria-current="page"]{
+.nav-link[aria-current="page"] {
     font-weight: 600;
     box-shadow: inset 0 -3px 0 var(--color-green-esmeralda);
 }
 
-.menu{
+.menu {
     display: flex;
     align-items: center;
     gap: 0.25rem;
-    flex-shrink: 0;                   /* se não couber, o JS compacta */
+    flex-shrink: 0;
+    /* se não couber, o JS compacta */
     list-style: none;
 }
 
 /* Botão hambúrguer (escondido por padrão) */
-.nav-toggle{
+.nav-toggle {
     display: none;
     align-items: center;
     justify-content: center;
@@ -177,7 +182,7 @@ main:focus{
 }
 
 .nav-toggle:hover,
-.nav--aberto .nav-toggle{
+.nav--aberto .nav-toggle {
     background-color: var(--color-green-esmeralda);
     color: var(--bg);
 }
@@ -185,7 +190,7 @@ main:focus{
 /* Ícone: 3 barras (a de baixo é mais curta) que viram um X */
 .nav-barras,
 .nav-barras::before,
-.nav-barras::after{
+.nav-barras::after {
     display: block;
     height: 3px;
     border-radius: 99px;
@@ -193,31 +198,49 @@ main:focus{
     transition: transform 0.25s ease, top 0.25s ease, width 0.25s ease, background-color 0.2s ease;
 }
 
-.nav-barras{
+.nav-barras {
     position: relative;
     width: 1.5rem;
 }
 
 .nav-barras::before,
-.nav-barras::after{
+.nav-barras::after {
     content: "";
     position: absolute;
     left: 0;
 }
 
-.nav-barras::before{ top: -0.45rem; width: 100%; }
-.nav-barras::after{ top: 0.45rem; width: 60%; }
+.nav-barras::before {
+    top: -0.45rem;
+    width: 100%;
+}
 
-.nav--aberto .nav-barras{ background-color: transparent; }
-.nav--aberto .nav-barras::before{ top: 0; transform: rotate(45deg); }
-.nav--aberto .nav-barras::after{ top: 0; width: 100%; transform: rotate(-45deg); }
+.nav-barras::after {
+    top: 0.45rem;
+    width: 60%;
+}
+
+.nav--aberto .nav-barras {
+    background-color: transparent;
+}
+
+.nav--aberto .nav-barras::before {
+    top: 0;
+    transform: rotate(45deg);
+}
+
+.nav--aberto .nav-barras::after {
+    top: 0;
+    width: 100%;
+    transform: rotate(-45deg);
+}
 
 /* Modo compacto (ativado pelo JS) */
-.nav--compacta .nav-toggle{
+.nav--compacta .nav-toggle {
     display: inline-flex;
 }
 
-.nav--compacta .menu{
+.nav--compacta .menu {
     position: absolute;
     top: 100%;
     left: 0;
@@ -230,11 +253,12 @@ main:focus{
     background-color: var(--bg);
     max-height: 0;
     overflow: hidden;
-    visibility: hidden;               /* tira os links da ordem do Tab quando fechado */
+    visibility: hidden;
+    /* tira os links da ordem do Tab quando fechado */
     transition: max-height 0.3s ease, visibility 0s linear 0.3s;
 }
 
-.nav--compacta.nav--aberto .menu{
+.nav--compacta.nav--aberto .menu {
     max-height: min(80vh, 40rem);
     overflow-y: auto;
     visibility: visible;
@@ -243,21 +267,22 @@ main:focus{
     transition: max-height 0.3s ease, visibility 0s;
 }
 
-.nav--compacta .menu .nav-link{
+.nav--compacta .menu .nav-link {
     width: 100%;
     min-height: 48px;
     border-radius: 0;
     border-bottom: 1px solid rgb(0 0 0 / 0.12);
 }
 
-.nav--compacta .menu li:last-child .nav-link{
+.nav--compacta .menu li:last-child .nav-link {
     border-bottom: 0;
 }
 
-@media (prefers-reduced-motion: reduce){
+@media (prefers-reduced-motion: reduce) {
+
     .nav-principal *,
     .nav-principal *::before,
-    .nav-principal *::after{
+    .nav-principal *::after {
         transition: none !important;
     }
 }
@@ -286,7 +311,8 @@ main:focus{
 }
 
 #acar_path {
-    stroke-width: 5;/* espessura do contorno */
+    stroke-width: 5;
+    /* espessura do contorno */
     stroke-miterlimit: 10;
     transition: fill-opacity var(--fill-time) ease-in-out;
 }
@@ -297,14 +323,14 @@ main:focus{
     stroke-opacity: 0;
 }
 
-@media (prefers-reduced-motion: reduce){
-    #acar_path{
+@media (prefers-reduced-motion: reduce) {
+    #acar_path {
         transition: none;
     }
 }
 
 /*Rodapé -> revisar*/
-footer{
+footer {
     background-color: var(--color-green-marinho);
     color: #ffffff;
     font-family: 'Rubik', system-ui, sans-serif;
@@ -320,20 +346,21 @@ footer{
 
 
 /*Primeira seção de Rodapé*/
-.primeira-secao-footer{
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2rem 4rem;
-  align-items: start;
+.primeira-secao-footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem 4rem;
+    align-items: start;
 }
 
-@media (min-width: 64rem){
-    .primeira-secao-footer{
+@media (min-width: 64rem) {
+    .primeira-secao-footer {
         grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
     }
 }
 
-.endereco-footer, .endereco-footer ul{
+.endereco-footer,
+.endereco-footer ul {
     display: grid;
     gap: 1rem;
     align-items: flex-start;
@@ -341,231 +368,306 @@ footer{
     text-decoration: none;
 }
 
-.endereco-footer h3{
+.endereco-footer h3 {
     margin-top: 0.5rem;
 }
 
-.endereco-footer a{
+.endereco-footer a {
     color: #ffffff;
     text-decoration: underline;
     text-underline-offset: 0.2em;
 }
 
-.endereco-footer a:hover{
+.endereco-footer a:hover {
     text-decoration-thickness: 3px;
     transition: 0.3s;
 }
 
 /*Icones das redes sociais ->revisar*/
 .redes-acar {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  margin: 1.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
 }
 
 .rede-icone {
-  --rd-cor: currentColor;
-  --rd-cor-hover: #1f7a3d;
-  --rd-faisca: #f2b705;
-  --rd-tamanho: clamp(44px, 3vw, 56px);
-  --rd-traco: 6;
+    --rd-cor: currentColor;
+    --rd-cor-hover: #1f7a3d;
+    --rd-faisca: #f2b705;
+    --rd-tamanho: clamp(44px, 3vw, 56px);
+    --rd-traco: 6;
 
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--rd-tamanho);
-  height: var(--rd-tamanho);
-  border-radius: 50%;
-  color: inherit;
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--rd-tamanho);
+    height: var(--rd-tamanho);
+    border-radius: 50%;
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .rede-icone:focus-visible {
-  outline: 3px solid var(--rd-cor-hover);
-  outline-offset: 4px;
+    outline: 3px solid var(--rd-cor-hover);
+    outline-offset: 4px;
 }
 
 .rede-icone svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
 }
 
 .rede-icone .rd-tr {
-  fill: none;
-  stroke: var(--rd-cor);
-  stroke-width: var(--rd-traco);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: stroke 0.3s ease;
+    fill: none;
+    stroke: var(--rd-cor);
+    stroke-width: var(--rd-traco);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.3s ease;
 }
 
 .rede-icone .rd-ponto {
-  fill: var(--rd-cor);
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: fill 0.3s ease;
+    fill: var(--rd-cor);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: fill 0.3s ease;
 }
 
 .rede-icone .rd-lente,
 .rede-icone .rd-fone {
-  transform-box: fill-box;
-  transform-origin: center;
+    transform-box: fill-box;
+    transform-origin: center;
 }
 
 .rede-icone .rd-curtir {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
 }
 
 .rede-icone .rd-faisca {
-  fill: none;
-  stroke: var(--rd-faisca);
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-dasharray: 100;
-  opacity: 0;
+    fill: none;
+    stroke: var(--rd-faisca);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    opacity: 0;
 }
 
 .rede-icone .rd-onda {
-  fill: none;
-  stroke: var(--rd-faisca);
-  stroke-width: 5;
-  stroke-linecap: round;
-  opacity: 0;
-  transform-origin: 100px 100px;
+    fill: none;
+    stroke: var(--rd-faisca);
+    stroke-width: 5;
+    stroke-linecap: round;
+    opacity: 0;
+    transform-origin: 100px 100px;
 }
 
 /* Repouso: anel quase contínuo, com pequenas pausas */
 .rede-icone .rd-orbita {
-  stroke-dasharray: 97 3;
-  transform-origin: 100px 100px;
-  animation: rd-orbita 2.4s linear infinite;
-  animation-play-state: paused;
-  transition: stroke 0.3s ease, stroke-dasharray 0.4s ease;
+    stroke-dasharray: 97 3;
+    transform-origin: 100px 100px;
+    animation: rd-orbita 2.4s linear infinite;
+    animation-play-state: paused;
+    transition: stroke 0.3s ease, stroke-dasharray 0.4s ease;
 }
 
 /* Hover e foco: muda de tonalidade e inicia a órbita */
 .rede-icone:hover .rd-tr,
 .rede-icone:focus-visible .rd-tr,
 .rede-icone.is-flash .rd-tr {
-  stroke: var(--rd-cor-hover);
+    stroke: var(--rd-cor-hover);
 }
 
 .rede-icone:hover .rd-ponto,
 .rede-icone:focus-visible .rd-ponto,
 .rede-icone.is-flash .rd-ponto {
-  fill: var(--rd-cor-hover);
+    fill: var(--rd-cor-hover);
 }
 
 .rede-icone:hover .rd-orbita,
 .rede-icone:focus-visible .rd-orbita {
-  stroke-dasharray: 22 3;
-  animation-play-state: running;
+    stroke-dasharray: 22 3;
+    animation-play-state: running;
 }
 
 /* Clique, Instagram: flash */
 .rede-icone.is-flash .rd-lente {
-  animation: rd-obturador 0.55s ease-in-out;
+    animation: rd-obturador 0.55s ease-in-out;
 }
 
 .rede-icone.is-flash .rd-ponto {
-  animation: rd-ponto 0.45s ease-out 0.25s both;
+    animation: rd-ponto 0.45s ease-out 0.25s both;
 }
 
 .rede-icone.is-flash .rd-faisca {
-  animation: rd-faisca 0.6s ease-out 0.3s both;
+    animation: rd-faisca 0.6s ease-out 0.3s both;
 }
 
 
 /* Clique, WhatsApp: o telefone vibra e emite ondas */
 .rede-icone.is-flash .rd-fone {
-  animation: rd-vibrar 0.65s ease-in-out;
+    animation: rd-vibrar 0.65s ease-in-out;
 }
 
 .rede-icone.is-flash .rd-onda {
-  animation: rd-onda 0.6s ease-out both;
+    animation: rd-onda 0.6s ease-out both;
 }
 
-.rede-icone.is-flash .rd-onda.o2 { animation-delay: 0.15s; }
+.rede-icone.is-flash .rd-onda.o2 {
+    animation-delay: 0.15s;
+}
 
 @keyframes rd-orbita {
-  to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 @keyframes rd-obturador {
-  0%   { transform: scale(1); }
-  35%  { transform: scale(0.45); }
-  70%  { transform: scale(1.3); }
-  100% { transform: scale(1); }
+    0% {
+        transform: scale(1);
+    }
+
+    35% {
+        transform: scale(0.45);
+    }
+
+    70% {
+        transform: scale(1.3);
+    }
+
+    100% {
+        transform: scale(1);
+    }
 }
 
 @keyframes rd-ponto {
-  0%   { transform: scale(1); }
-  45%  { transform: scale(2.4); }
-  100% { transform: scale(1); }
+    0% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(2.4);
+    }
+
+    100% {
+        transform: scale(1);
+    }
 }
 
 @keyframes rd-faisca {
-  0%   { opacity: 0; stroke-dashoffset: 100; }
-  30%  { opacity: 1; }
-  100% { opacity: 0; stroke-dashoffset: 0; }
+    0% {
+        opacity: 0;
+        stroke-dashoffset: 100;
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        stroke-dashoffset: 0;
+    }
 }
 
 @keyframes rd-vibrar {
-  0%, 100% { transform: translate(0, 0) rotate(0); }
-  10% { transform: translate(-3px, 1px) rotate(-12deg); }
-  20% { transform: translate(3px, -1px) rotate(12deg); }
-  30% { transform: translate(-3px, 1px) rotate(-10deg); }
-  40% { transform: translate(3px, -1px) rotate(10deg); }
-  50% { transform: translate(-2px, 1px) rotate(-8deg); }
-  60% { transform: translate(2px, -1px) rotate(8deg); }
-  75% { transform: translate(-1px, 0) rotate(-4deg); }
-  90% { transform: translate(1px, 0) rotate(3deg); }
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0);
+    }
+
+    10% {
+        transform: translate(-3px, 1px) rotate(-12deg);
+    }
+
+    20% {
+        transform: translate(3px, -1px) rotate(12deg);
+    }
+
+    30% {
+        transform: translate(-3px, 1px) rotate(-10deg);
+    }
+
+    40% {
+        transform: translate(3px, -1px) rotate(10deg);
+    }
+
+    50% {
+        transform: translate(-2px, 1px) rotate(-8deg);
+    }
+
+    60% {
+        transform: translate(2px, -1px) rotate(8deg);
+    }
+
+    75% {
+        transform: translate(-1px, 0) rotate(-4deg);
+    }
+
+    90% {
+        transform: translate(1px, 0) rotate(3deg);
+    }
 }
 
 @keyframes rd-onda {
-  0%   { opacity: 0; transform: scale(0.85); }
-  30%  { opacity: 1; }
-  100% { opacity: 0; transform: scale(1.12); }
+    0% {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.12);
+    }
 }
 
 /* Respeita quem prefere menos movimento: mantém só a mudança de cor */
 @media (prefers-reduced-motion: reduce) {
-  .rede-icone .rd-orbita,
-  .rede-icone.is-flash .rd-lente,
-  .rede-icone.is-flash .rd-ponto,
-  .rede-icone.is-flash .rd-faisca,
-  .rede-icone.is-flash .rd-fone,
-  .rede-icone.is-flash .rd-onda {
-    animation: none !important;
-  }
-  .rede-icone .rd-orbita {
-    transition: stroke 0.3s ease;
-  }
+
+    .rede-icone .rd-orbita,
+    .rede-icone.is-flash .rd-lente,
+    .rede-icone.is-flash .rd-ponto,
+    .rede-icone.is-flash .rd-faisca,
+    .rede-icone.is-flash .rd-fone,
+    .rede-icone.is-flash .rd-onda {
+        animation: none !important;
+    }
+
+    .rede-icone .rd-orbita {
+        transition: stroke 0.3s ease;
+    }
 }
 
 
 /* No rodapé verde, o hover do ícone precisa de cor clara para manter o contraste */
 footer .rede-icone {
-  --rd-cor-hover: #f9cdad;
+    --rd-cor-hover: #f9cdad;
 }
 
 
 /*Navegação de Rodapé*/
-.navegacao-footer{
+.navegacao-footer {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
     gap: 1.5rem 2.5rem;
     align-items: start;
 }
 
-.footer-coluna-block ul, .footer-coluna-block a, .footer-coluna-block h3{
+.footer-coluna-block ul,
+.footer-coluna-block a,
+.footer-coluna-block h3 {
     display: block;
     margin-bottom: 0.75rem;
     align-items: center;
@@ -574,11 +676,11 @@ footer .rede-icone {
     color: #ffffff;
 }
 
-.footer-coluna-block a{
+.footer-coluna-block a {
     padding: 0.25rem 0;
 }
 
-.footer-coluna-block a:hover{
+.footer-coluna-block a:hover {
     text-decoration: underline;
     text-underline-offset: 0.2em;
     transition: 0.3s;
@@ -587,21 +689,22 @@ footer .rede-icone {
 
 
 /*Segunda seção de Rodapé*/
-.segunda-secao-footer{
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 3rem 5rem;
+.segunda-secao-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 3rem 5rem;
 }
 
-.formulario-footer{
+.formulario-footer {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1rem;
     width: min(100%, 28rem);
 }
 
-.formulario-footer input, .formulario-footer textarea{
+.formulario-footer input,
+.formulario-footer textarea {
     width: 100%;
     padding: 0.5rem 0.75rem;
     border: 2px solid transparent;
@@ -615,7 +718,7 @@ footer .rede-icone {
     resize: vertical;
 }
 
-.formulario-footer button{
+.formulario-footer button {
     background-color: var(--color-green-esmeralda);
     color: #ffffff;
     border: 2px solid #ffffff;
@@ -627,7 +730,7 @@ footer .rede-icone {
     cursor: pointer;
 }
 
-.formulario-footer button:hover{
+.formulario-footer button:hover {
     background-color: #ffffff;
     color: var(--color-green-esmeralda);
 }
@@ -639,7 +742,7 @@ footer .rede-icone {
 
 
 /*Terceira seção de Rodapé*/
-.terceira-secao-footer{
+.terceira-secao-footer {
     display: grid;
     gap: clamp(2rem, 6vw, 4rem);
     justify-content: center;
@@ -647,18 +750,18 @@ footer .rede-icone {
     text-align: center;
 }
 
-.parceiros-footer{
+.parceiros-footer {
     gap: 1rem;
     justify-content: center;
     align-items: center;
     text-align: center;
 }
 
-.parceiros-footer h3{
+.parceiros-footer h3 {
     margin-bottom: 1rem;
 }
 
-.parceiros-footer ul{
+.parceiros-footer ul {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem 1.5rem;
@@ -667,12 +770,12 @@ footer .rede-icone {
     list-style-type: none;
 }
 
-.parceiros-footer a{
+.parceiros-footer a {
     display: block;
     border-radius: 10px;
 }
 
-.parceiros-footer img{
+.parceiros-footer img {
     display: block;
     width: clamp(4rem, 12vw, 7rem);
     height: auto;
@@ -680,14 +783,14 @@ footer .rede-icone {
 }
 
 .parceiros-footer img:hover,
-.parceiros-footer a:focus-visible img{
+.parceiros-footer a:focus-visible img {
     box-shadow: 0 0 40px pink;
 }
 
-main{
-  display: grid;
-  width: min(100% - 2rem, 72rem);
-  margin: 3rem auto;
-  font-family: 'Rubik', system-ui, sans-serif;
-  gap: 1.5rem;
+main {
+    display: grid;
+    width: min(100% - 2rem, 72rem);
+    margin: 3rem auto;
+    font-family: 'Rubik', system-ui, sans-serif;
+    gap: 1.5rem;
 }
